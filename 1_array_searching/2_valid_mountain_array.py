@@ -7,23 +7,42 @@ def validMountainArray(arr):
     if len(arr) < 3:
         return False
 
-    is_increasing = False
-    is_decreasing = False
+    left = 0
+    right = len(arr) - 1
 
-    for i in range(len(arr)):
-        if i == 0:
-            continue
-
-        if arr[i-1] < arr[i] and not is_increasing:
-            is_increasing = True
-        elif arr[i-1] < arr[i] and is_decreasing:
-            return False
-        elif arr[i-1] > arr[i] and is_increasing:
-            is_decreasing = True
-        elif arr[i-1] == arr[i]:
+    while left < right:
+        if arr[left] < arr[left+1] and arr[right] < arr[right-1]:
+            left += 1
+            right -= 1
+        elif arr[left] < arr[left+1]:
+            left += 1
+        elif arr[right] < arr[right-1]:
+            right -= 1
+        else:
             return False
 
-    return is_increasing and is_decreasing
+    return True
+
+    # if len(arr) < 3:
+    #     return False
+    #
+    # is_increasing = False
+    # is_decreasing = False
+    #
+    # for i in range(len(arr)):
+    #     if i == 0:
+    #         continue
+    #
+    #     if arr[i-1] < arr[i] and not is_increasing:
+    #         is_increasing = True
+    #     elif arr[i-1] < arr[i] and is_decreasing:
+    #         return False
+    #     elif arr[i-1] > arr[i] and is_increasing:
+    #         is_decreasing = True
+    #     elif arr[i-1] == arr[i]:
+    #         return False
+    #
+    # return is_increasing and is_decreasing
 
 
 print(validMountainArray([2,1]))
