@@ -3,16 +3,18 @@ def numberGame(nums):
     :type nums: List[int]
     :rtype: List[int]
     """
+    import heapq
+
     arr = []
-    nums = sorted(nums, reverse=True)
+    heapq.heapify(nums)
 
     while nums:
-        alice = nums.pop()
-        bob = nums.pop()
-        arr.append(bob)
-        arr.append(alice)
+        alice, bob = heapq.heappop(nums), heapq.heappop(nums)
+        arr += [bob, alice]
 
     return arr
+
+print(numberGame([5,4,2,3]))
 
 # You are given a 0-indexed integer array nums of even length and there is also an empty array arr. Alice and Bob decided to play a game where in every round Alice and Bob will do one move. The rules of the game are as follows:
 #
